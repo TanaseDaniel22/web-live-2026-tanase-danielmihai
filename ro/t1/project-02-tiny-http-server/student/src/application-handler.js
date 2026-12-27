@@ -14,9 +14,23 @@ export async function handleApplicationRequest(request, response, url) {
 
   const greetingPrefix = '/api/greetings/';
   if (request.method === 'GET' && url.pathname.startsWith(greetingPrefix)) {
-    // TODO: handle GET /api/greetings/<name> by decoding the final path
-    // segment, trimming it, and returning the documented JSON response.
-    return false;
+    // Exact un segment dupa prefix; /api/greetings/Ada/extra -> fallback 404.
+    const segment = url.pathname.slice(greetingPrefix.length);
+    if (segment.includes('/')) return false;
+
+    let name;
+    try {
+      name = decodeURIComponent(segment).trim();
+    } catch {
+      name = ''; // codare invalida (ex: %E0) -> tratata ca nume lipsa
+    }
+    if (!name) {
+      sendJson(response, 400, { error: 'name_required' });
+      return true;
+    }
+
+    sendJson(response, 200, { message: `Hello, ${name}!`, source: 'path' });
+    return true;
   }
 
   if (request.method === 'POST' && url.pathname === '/api/echo') {
