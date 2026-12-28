@@ -8,4 +8,130 @@
   --radius: 0.75rem;
 }
 
-/* TODO: reconstruct the responsive layout described in visual-spec.md. */
+/* 1. Baza: border-box, font lizibil, fundal cu contrast */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--space);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+/* 2. Container centrat, maxim 72rem */
+.site-header,
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* 3. Header cu Flexbox; titlul si filtrele trec pe rand nou cand nu incap */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 1.5);
+}
+
+.site-header h1 {
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) / 2);
+}
+
+/* 4. Grila de carduri: 1 coloana implicit */
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid > li {
+  display: flex; /* cardul umple inaltimea randului */
+}
+
+/* 5. Card: coloana Flexbox, linkul aliniat jos */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) / 2);
+  width: 100%;
+  padding: var(--space);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere; /* textul lung se rupe, nu iese din card */
+}
+
+.card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.card a {
+  margin-top: auto; /* impinge linkul la baza cardului */
+  color: var(--accent);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.card a:hover {
+  color: var(--ink);
+}
+
+/* 6. Placeholder imagine 16:9, fara inaltime fixa */
+.card-media {
+  aspect-ratio: 16 / 9;
+  background: var(--accent);
+  border-radius: calc(var(--radius) / 2);
+}
+
+/* 7. Focus vizibil la tastatura */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 8. Breakpoint-uri: 2 coloane de la 40rem, 4 de la 64rem */
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 9. Fara animatii la reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card a {
+    transition: none;
+  }
+}

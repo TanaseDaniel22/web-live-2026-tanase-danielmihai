@@ -1,3 +1,18 @@
 @layer repair {
-  /* TODO: add only the targeted cascade and layout repairs described in spec.md. */
+  /* nav in flux normal, deasupra titlului; linkurile trec pe rand nou */
+  nav{position:static;flex-wrap:wrap;height:auto}
+  /* o coloana sub 48rem */
+  main{display:grid;grid-template-columns:minmax(0,1fr)}
+  aside{width:auto}
+  /* cardurile cresc dupa continut */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+  .cards article{width:auto;height:auto;overflow:visible}
+  /* stratul repair castiga in fata #app .notice din legacy */
+  .notice{color:#172033;background:#dce9ff}
+  /* butonul isi pastreaza latimea; focus vizibil */
+  button{flex:none}
+  button:focus-visible{outline:3px solid #175cd3;outline-offset:2px}
+  @media (min-width:48rem){
+    main{grid-template-columns:minmax(12rem,1fr) minmax(0,3fr)}
+  }
 }
